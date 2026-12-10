@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My OSINT Investigation Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- SCREEN 1: SPLASH SCREEN -->
+    <div id="screen-splash" class="screen active">
+        <div class="splash-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="splash-title">MY OSINT INVESTIGATION PORTAL</div>
+        <div class="splash-subtitle">Centralised Open-Source Intelligence Platform</div>
+        <div class="spinner"></div>
+    </div>
+
+    <!-- SCREEN 2: LOGIN SCREEN -->
+    <div id="screen-login" class="screen">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fa-solid fa-user-secret fa-2x" style="color: var(--light-blue);"></i>
+                <h1>Investigator Login</h1>
+                <p>Authorised Personnel Only</p>
+            </div>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username or Email</label>
+                    <input type="text" id="username" class="form-control" value="investigator@osint.local" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" value="SecureOSINT2026!" required>
+                </div>
+                <button type="submit" class="btn">Authenticate</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-container" style="display: none; flex: 1; flex-direction: column;">
+
+        <!-- SCREEN 3: DASHBOARD -->
+        <div id="screen-dashboard" class="screen">
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Dashboard</h2>
+                    <p>Welcome back, Investigator</p>
+                </div>
+                <div>
+                    <span class="badge in-progress"><i class="fa-solid fa-circle-dot"></i> Secure Session</span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Investigations</h3>
+                    <div class="value" id="stat-total">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active</h3>
+                    <div class="value" id="stat-active">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <div class="value" id="stat-completed">0</div>
+                </div>
+            </div>
+
+            <div class="section-header mt-20">
+                <h3>Quick Access OSINT Tools</h3>
+                <a href="#" onclick="switchScreen('tools')" style="color: var(--light-blue); font-size: 13px; text-decoration: none;">View All</a>
+            </div>
+
+            <div class="tools-grid" id="dashboard-tools-preview">
+            </div>
+        </div>
+
+        <!-- SCREEN 4: OSINT TOOLS -->
+        <div id="screen-tools" class="screen">
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>OSINT Tools</h2>
+                    <p>External Intelligence & Reconnaissance Utilities</p>
+                </div>
+            </div>
+
+            <div class="tools-grid" id="tools-full-grid">
+            </div>
+        </div>
+
+        <!-- SCREEN 5: INVESTIGATIONS -->
+        <div id="screen-investigations" class="screen">
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Investigations</h2>
+                    <p>Manage cases and target records</p>
+                </div>
+                <button class="btn btn-sm" onclick="openNewInvestigationModal()" style="width: auto;"><i class="fa-solid fa-plus"></i> New Case</button>
+            </div>
+
+            <div class="card-list" id="investigations-list">
+            </div>
+        </div>
+
+        <!-- SCREEN 6: FINDINGS -->
+        <div id="screen-findings" class="screen">
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Findings & Evidence</h2>
+                    <p>Document discovered intelligence and verification status</p>
+                </div>
+                <button class="btn btn-sm" onclick="openNewFindingModal()" style="width: auto;"><i class="fa-solid fa-plus"></i> Add Finding</button>
+            </div>
+
+            <div class="card-list" id="findings-list">
+            </div>
+        </div>
+
+        <!-- SCREEN 7: REPORTS -->
+        <div id="screen-reports" class="screen">
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Investigation Reports</h2>
+                    <p>Generate and export executive investigation reports</p>
+                </div>
+            </div>
+
+            <div class="card-list" id="reports-list">
+            </div>
+        </div>
+
+        <!-- SCREEN 8: SETTINGS -->
+        <div id="screen-settings" class="screen">
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Settings</h2>
+                    <p>Investigator profile & portal configuration</p>
+                </div>
+            </div>
+
+            <div class="tool-card" style="margin-bottom: 15px;">
+                <div class="tool-info" style="margin-bottom: 15px;">
+                    <h3>Investigator Profile</h3>
+                    <p class="text-muted">Agent ID: OSINT-7749-X</p>
+                    <p class="text-muted">Authorization Level: Tier 3 (Authorized)</p>
+                </div>
+                <button class="btn btn-secondary" onclick="handleLogout()">Terminate Session</button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <a class="nav-item active" onclick="switchScreen('dashboard')">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+            <a class="nav-item" onclick="switchScreen('tools')">
+                <i class="fa-solid fa-toolbox"></i>
+                <span>Tools</span>
+            </a>
+            <a class="nav-item" onclick="switchScreen('investigations')">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Cases</span>
+            </a>
+            <a class="nav-item" onclick="switchScreen('findings')">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <span>Findings</span>
+            </a>
+            <a class="nav-item" onclick="switchScreen('reports')">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span>Reports</span>
+            </a>
+            <a class="nav-item" onclick="switchScreen('settings')">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <dialog id="case-dialog">
+        <form method="dialog" onsubmit="saveCase(event)">
+            <h3>New Case</h3>
+            <label class="form-group">Title<input name="title" class="form-control" required></label>
+            <label class="form-group">Category<input name="category" class="form-control" required></label>
+            <label class="form-group">Status<select name="status" class="form-control"><option>Pending</option><option>In Progress</option><option>Completed</option></select></label>
+            <label class="form-group">Description<textarea name="desc" class="form-control" rows="3" required></textarea></label>
+            <button type="submit" class="btn">Save</button>
+            <button type="button" class="btn btn-secondary" onclick="this.closest('dialog').close()">Cancel</button>
+        </form>
+    </dialog>
+    <dialog id="finding-dialog">
+        <form method="dialog" onsubmit="saveFinding(event)">
+            <h3>Add Finding</h3>
+            <label class="form-group">Case<select name="invRef" class="form-control"></select></label>
+            <label class="form-group">Tool<select name="tool" class="form-control"></select></label>
+            <label class="form-group">Status<select name="status" class="form-control"><option>Potential Match</option><option>Confirmed</option><option>Unverified</option></select></label>
+            <label class="form-group">Description<textarea name="desc" class="form-control" rows="3" required></textarea></label>
+            <button type="submit" class="btn">Save</button>
+            <button type="button" class="btn btn-secondary" onclick="this.closest('dialog').close()">Cancel</button>
+        </form>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <div id="print-area"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
