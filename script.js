@@ -110,7 +110,9 @@ document.addEventListener("DOMContentLoaded", () => {
 function handleLogin(event) {
     event.preventDefault();
     const username = document.getElementById("username").value;
+    const name = document.getElementById("name").value.trim();
     if (username) {
+        document.getElementById("dashboard-user-name").textContent = name;
         showToast("Authentication successful");
         document.getElementById("screen-login").classList.remove("active");
         document.getElementById("app-container").style.display = "flex";
